@@ -1600,7 +1600,84 @@
       }
     }
 
-    initCloudWishes();
-  </script>
+   <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCWS83hiXa3LXZlRX206brbxchiHgWwf8",
+    authDomain: "project-3770387763096619354.firebaseapp.com",
+    projectId: "project-3770387763096619354",
+    storageBucket: "project-3770387763096619354.firebasestorage.app",
+    messagingSenderId: "444642126618",
+    appId: "1:444642126618:web:289f71b54a42aefe389aa3",
+    measurementId: "G-KYCD7V1XV1"
+  };
+
+  function formatTime(ts, isPending) {
+    if (isPending || !ts || typeof ts.toDate !== 'function') return '';
+    try {
+      const locale = document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG';
+      return ts.toDate().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      return '';
+    }
+  }
+
+  async function initCloudWishes() {
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const colRef = collection(db, 'wishes');
+      const q = query(colRef, orderBy('createdAtMs', 'desc'));
+
+      onSnapshot(
+        q,
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data() || {};
+            const isPending = Boolean(docSnap.metadata && docSnap.metadata.hasPendingWrites);
+            const ts = data.createdAt;
+            const createdAtMs = ts && typeof ts.toMillis === 'function'
+              ? ts.toMillis()
+              : (Number(data.createdAtMs) || (isPending ? Date.now() : 0));
+
+            list.push({
+              id: docSnap.id,
+              name: String(data.name || ''),
+              attendance: data.attendance === 'no' ? 'no' : 'yes',
+              message: String(data.message || ''),
+              createdAtMs,
+              isPending,
+              timeLabel: formatTime(ts, isPending)
+            });
+          });
+          window.__sharedWishes = list;
+          if (typeof window.__renderSharedWishes === 'function') {
+            window.__renderSharedWishes(list);
+          }
+        },
+        (err) => console.error('Wishes snapshot error:', err)
+      );
+
+      window.__saveGuestWish = async ({ name, count, attendance, message }) => {
+        await addDoc(colRef, {
+          name: String(name || '').trim(),
+          count: Number(count) || 1,
+          attendance: attendance === 'yes' ? 'yes' : 'no',
+          message: String(message || '').trim(),
+          createdAt: serverTimestamp(),
+          createdAtMs: Date.now()
+        });
+      };
+    } catch (err) {
+      console.error('Firebase wishes init error:', err);
+    }
+  }
+
+  initCloudWishes();
+</script>
 </body>
 </html>
