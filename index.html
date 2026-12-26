@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة خطوبة | أحمد &amp; سما</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Arabic Calligraphy, Editorial Serif & UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F2',
+            creamDark: '#F2EAE1',
+            espresso: '#3D2E28',
+            terracotta: '#8E4B3E',
+            taupe: '#6F5849',
+            taupeLight: '#C8B4A0',
+            blush: '#EFE0DA',
+          },
+          fontFamily: {
+            ruqaa: ['"Aref Ruqaa"', '"Amiri"', 'serif'],
+            amiri: ['"Amiri"', 'serif'],
+            cairo: ['"Cairo"', 'sans-serif'],
+            serifEn: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+          },
+          boxShadow: {
+            paper: '0 20px 60px -15px rgba(61, 46, 40, 0.14), 0 4px 20px -5px rgba(111, 88, 73, 0.16)',
+            soft: '0 10px 30px -10px rgba(61, 46, 40, 0.09)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FCF9F6;
+      color: #3D2E28;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 70% 55% at 15% 18%, rgba(235, 222, 212, 0.72) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 50% at 85% 22%, rgba(226, 213, 200, 0.62) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 60% at 25% 78%, rgba(238, 226, 217, 0.65) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 85%, rgba(111, 88, 73, 0.14) 0%, transparent 60%),
+        radial-gradient(circle at 50% 45%, rgba(247, 239, 233, 0.55) 0%, transparent 70%);
+      background-attachment: fixed;
+    }
+
+    .watercolor-card {
+      background-color: #FCF9F6;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 80% 15%, rgba(228, 214, 202, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 50% at 15% 40%, rgba(237, 225, 217, 0.6) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 40% at 75% 85%, rgba(111, 88, 73, 0.1) 0%, transparent 60%);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.24s; }
+    .delay-3 { animation-delay: 0.36s; }
+    .delay-4 { animation-delay: 0.48s; }
+
+    /* Scroll reveal: default visible fallback so no section ever stays hidden */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.75s ease-out, transform 0.75s ease-out;
+    }
+
+    .corner-floral {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background-color: #6F5849;
+      color: #FAF6F2;
+      transition: all 0.28s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #5A4639;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(111, 88, 73, 0.45);
+    }
+
+    .btn-outline {
+      background-color: rgba(252, 249, 246, 0.82);
+      color: #3D2E28;
+      border: 1px solid #C8B4A0;
+      transition: all 0.28s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: #F2EAE1;
+      border-color: #6F5849;
+      color: #6F5849;
+      transform: translateY(-2px);
+    }
+
+    ::selection {
+      background-color: #EFE0DA;
+      color: #6F5849;
+    }
+
+    .page-floral-frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Full-screen embossed envelope overlay */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #EFE4D2;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 45%, #F8F1E5 0%, #EFE2CE 55%, #E3D2B9 100%);
+      transition: opacity 0.85s ease, visibility 0.85s ease;
+    }
+
+    #envelope-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      display: none;
+    }
+
+    .embossed-envelope {
+      position: absolute;
+      inset: 0;
+      perspective: 1600px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .embossed-paper-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 252, 246, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(111, 88, 73, 0.16) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .emboss-filter {
+      filter: drop-shadow(1.5px 2px 1.8px rgba(111, 88, 73, 0.35))
+              drop-shadow(-1.2px -1.2px 1.5px rgba(255, 253, 248, 0.85));
+    }
+
+    .emboss-soft {
+      filter: drop-shadow(1px 1.5px 1.2px rgba(111, 88, 73, 0.28))
+              drop-shadow(-1px -1px 1.2px rgba(255, 252, 246, 0.8));
+    }
+
+    .env-flap-side {
+      position: absolute;
+      inset: 0;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      pointer-events: none;
+    }
+
+    .env-flap-left {
+      clip-path: polygon(0 0, 52% 50%, 0 100%);
+      background: linear-gradient(125deg, #F5ECDD 0%, #E7D7BF 65%, #DCC7A8 100%);
+      box-shadow: inset -4px 0 18px rgba(111, 88, 73, 0.16);
+    }
+
+    .env-flap-right {
+      clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+      background: linear-gradient(235deg, #F5ECDD 0%, #E7D7BF 65%, #DAC4A4 100%);
+      box-shadow: inset 4px 0 18px rgba(111, 88, 73, 0.16);
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      background: linear-gradient(0deg, #EDE0CB 0%, #F4EBDC 60%, #E6D5BC 100%);
+      filter: drop-shadow(0 -6px 14px rgba(111, 88, 73, 0.2));
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, opacity 0.8s ease 0.18s;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 55%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .env-flap-top-shape {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      background: linear-gradient(180deg, #FBF6ED 0%, #F1E5D2 62%, #E5D4BA 100%);
+      filter: drop-shadow(0 10px 18px rgba(111, 88, 73, 0.24));
+    }
+
+    .env-creases {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .embossed-envelope.is-open .env-flap-top {
+      transform: rotateX(175deg);
+    }
+
+    .embossed-envelope.is-open .env-flap-bottom {
+      transform: translateY(38%);
+      opacity: 0;
+    }
+
+    .embossed-envelope.is-open .env-flap-left {
+      transform: translateX(-28%);
+      opacity: 0;
+    }
+
+    .embossed-envelope.is-open .env-flap-right {
+      transform: translateX(28%);
+      opacity: 0;
+    }
+
+    /* Central Translucent Wax Seal (NO white play circle inside) */
+    .wax-seal-btn {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 146px;
+      height: 146px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, rgba(255, 252, 246, 0.88) 0%, rgba(235, 222, 200, 0.76) 55%, rgba(196, 173, 148, 0.82) 100%);
+      box-shadow:
+        0 10px 26px rgba(111, 88, 73, 0.28),
+        inset 0 2px 5px rgba(255, 253, 248, 0.9),
+        inset 0 -3px 8px rgba(111, 88, 73, 0.32);
+      border: 2px solid rgba(255, 250, 240, 0.75);
+      animation: sealPulseSoft 3s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .embossed-envelope.is-open .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulseSoft {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.04); }
+    }
+
+    .ambient-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @keyframes glideBird {
+      0% {
+        transform: translate(-15vw, 0px) scale(var(--s, 1));
+        opacity: 0;
+      }
+      15% { opacity: 0.65; }
+      50% {
+        transform: translate(45vw, -22px) scale(var(--s, 1));
+        opacity: 0.55;
+      }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translate(115vw, -8px) scale(var(--s, 1));
+        opacity: 0;
+      }
+    }
+
+    @keyframes flapWing {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.45); }
+    }
+
+    .bird-item {
+      position: absolute;
+      left: 0;
+      animation: glideBird var(--dur, 18s) linear var(--delay, 0s) infinite;
+    }
+
+    .bird-item svg {
+      animation: flapWing 1.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.72; }
+      50% {
+        transform: translate3d(var(--drift, 28px), 48vh, 0) rotate(140deg);
+      }
+      88% { opacity: 0.6; }
+      100% {
+        transform: translate3d(calc(var(--drift, 28px) * -0.6), 108vh, 0) rotate(290deg);
+        opacity: 0;
+      }
+    }
+
+    .petal-item {
+      position: absolute;
+      top: -20px;
+      width: var(--sz, 11px);
+      height: calc(var(--sz, 11px) * 0.68);
+      border-radius: 70% 30% 70% 30%;
+      background: linear-gradient(135deg, #F4D8C1 0%, #E7BE9F 100%);
+      box-shadow: 0 2px 4px rgba(111, 88, 73, 0.16);
+      animation: fallPetal var(--dur, 11s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    #envelope-overlay.ambient-paused .bird-item,
+    #envelope-overlay.ambient-paused .bird-item svg,
+    #envelope-overlay.ambient-paused .petal-item,
+    #envelope-overlay.ambient-paused .wax-seal-btn {
+      animation-play-state: paused;
+    }
+
+    .top-pill {
+      background: rgba(76, 77, 63, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FBF7F0;
+      border: 1px solid rgba(255, 250, 240, 0.22);
+      box-shadow: 0 4px 14px rgba(55, 50, 40, 0.18);
+      transition: all 0.25s ease;
+    }
+
+    .top-pill:hover {
+      background: rgba(76, 77, 63, 0.94);
+    }
+
+    .pause-circle-btn {
+      background: rgba(114, 118, 92, 0.9);
+      backdrop-filter: blur(6px);
+      color: #FAF6F0;
+      border: 1px solid rgba(255, 250, 240, 0.25);
+      box-shadow: 0 8px 20px rgba(65, 62, 48, 0.28);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .pause-circle-btn:hover {
+      background: rgba(98, 102, 78, 0.98);
+      transform: scale(1.06);
+    }
+
+    #share-toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #replay-envelope-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- GLOBAL FIXED TOP FLOATING CONTROL BAR -->
+  <div id="global-top-bar" class="fixed top-4 left-4 right-4 z-[60] flex items-center justify-between pointer-events-none" dir="ltr">
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <button
+        id="lang-toggle-btn"
+        type="button"
+        class="top-pill rounded-full p-1 flex items-center gap-1 text-xs font-semibold cursor-pointer"
+        aria-label="تغيير اللغة / Switch Language"
+      >
+        <span id="lang-en-pill" class="px-2 py-1 rounded-full transition-colors text-[#FBF7F0]/80">EN</span>
+        <span id="lang-ar-pill" class="px-2.5 py-1 rounded-full bg-[#DFBE7D] text-[#3D2E28] transition-colors">ع</span>
+      </button>
+
+      <button
+        id="share-btn"
+        type="button"
+        class="top-pill w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
+        aria-label="مشاركة الدعوة"
+        title="مشاركة"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+        </svg>
+      </button>
+
+      <button
+        id="top-back-btn"
+        type="button"
+        class="top-pill hidden rounded-full px-3.5 py-1.5 text-xs font-medium items-center gap-1.5 cursor-pointer"
+        aria-label="رجوع إلى الظرف"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span data-i18n="backBtn">رجوع</span>
+      </button>
+    </div>
+
+    <div class="top-pill rounded-full px-4 py-1.5 text-xs sm:text-sm font-amiri tracking-wide pointer-events-auto" id="env-top-label-wrap" dir="rtl">
+      <span id="env-top-label" data-i18n="topLabel">أحمد &amp; سما • دعوة خطوبة</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="share-toast"
+    class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] opacity-0 pointer-events-none translate-y-2 rounded-full bg-[#4C4D3F]/90 text-[#FBF7F0] px-4 py-1.5 text-xs font-medium shadow-lg"
+    data-i18n="shareToast"
+  >
+    تم نسخ رابط الدعوة ✨
+  </div>
+
+  <!-- Background Music Audio Element -->
+  <audio id="bg-music" loop preload="auto" src="song.mp3"></audio>
+
+  <!-- Full-Screen Embossed Floral Envelope Opening Screen -->
+  <div id="envelope-overlay" aria-label="افتح دعوة الخطوبة">
+    <div id="envelope-scene" class="embossed-envelope">
+      <div class="embossed-paper-bg"></div>
+
+      <div class="env-flap-side env-flap-left">
+        <svg viewBox="0 0 400 800" preserveAspectRatio="xMinYMid slice" class="w-full h-full emboss-soft opacity-90">
+          <g fill="#F0E4CE" stroke="#C5AF92" stroke-width="1.2">
+            <path d="M-10,280 Q80,320 120,410 Q150,480 90,560 Q40,620 10,720" fill="none" stroke="#DFCCB0" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18,360 Q72,350 96,385 Q58,405 18,360Z"/>
+            <path d="M62,430 Q118,425 130,468 Q88,480 62,430Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="env-flap-side env-flap-right">
+        <svg viewBox="0 0 400 800" preserveAspectRatio="xMaxYMid slice" class="w-full h-full emboss-soft opacity-90" style="transform: scaleX(-1);">
+          <g fill="#F0E4CE" stroke="#C5AF92" stroke-width="1.2">
+            <path d="M-10,280 Q80,320 120,410 Q150,480 90,560 Q40,620 10,720" fill="none" stroke="#DFCCB0" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M18,360 Q72,350 96,385 Q58,405 18,360Z"/>
+            <path d="M62,430 Q118,425 130,468 Q88,480 62,430Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="env-flap-bottom">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" class="w-full h-full emboss-soft opacity-95">
+          <g fill="#F3E8D5" stroke="#C5AF92" stroke-width="1.4">
+            <path d="M400,490 C400,380 340,320 260,260 C210,220 170,180 120,160" fill="none" stroke="#DEC9AA" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M400,490 C400,380 460,320 540,260 C590,220 630,180 680,160" fill="none" stroke="#DEC9AA" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="400" cy="320" r="16" fill="#E3CEAE"/>
+          </g>
+        </svg>
+      </div>
+
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="env-creases w-full h-full opacity-40">
+        <line x1="0" y1="0" x2="50" y2="50" stroke="#6F5849" stroke-width="0.22" />
+        <line x1="100" y1="0" x2="50" y2="50" stroke="#6F5849" stroke-width="0.22" />
+        <line x1="0" y1="100" x2="50" y2="45" stroke="#6F5849" stroke-width="0.22" />
+        <line x1="100" y1="100" x2="50" y2="45" stroke="#6F5849" stroke-width="0.22" />
+      </svg>
+
+      <div class="env-flap-top">
+        <div class="env-flap-top-shape">
+          <svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice" class="w-full h-full emboss-filter">
+            <g fill="#F6EEE0" stroke="#C5AF92" stroke-width="1.6">
+              <path d="M450,360 C395,335 335,285 280,225 C235,175 180,155 120,170" fill="none" stroke="#DFCAA9" stroke-width="6" stroke-linecap="round"/>
+              <path d="M450,360 C505,335 565,285 620,225 C665,175 720,155 780,170" fill="none" stroke="#DFCAA9" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="450" cy="315" r="20" fill="#E4CFAD"/>
+              <circle cx="260" cy="200" r="14" fill="#E4CFAD"/>
+              <circle cx="640" cy="200" r="14" fill="#E4CFAD"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Ambient Birds & Petals -->
+      <div class="ambient-layer" aria-hidden="true">
+        <div class="bird-item" style="top: 14%; --s: 0.9; --dur: 19s; --delay: -2s;">
+          <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+            <path d="M1 9 Q9 1 17 8 Q25 1 33 9 Q25 5 17 11 Q9 5 1 9 Z" fill="#6F5849" opacity="0.55"/>
+          </svg>
+        </div>
+        <div class="bird-item" style="top: 24%; --s: 0.72; --dur: 23s; --delay: -9s;">
+          <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+            <path d="M1 9 Q9 1 17 8 Q25 1 33 9 Q25 5 17 11 Q9 5 1 9 Z" fill="#6F5849" opacity="0.45"/>
+          </svg>
+        </div>
+        <span class="petal-item" style="left: 16%; --sz: 11px; --drift: 32px; --dur: 12s; --delay: -1s;"></span>
+        <span class="petal-item" style="left: 36%; --sz: 10px; --drift: -26px; --dur: 13s; --delay: -5s;"></span>
+        <span class="petal-item" style="left: 62%; --sz: 12px; --drift: 24px; --dur: 11s; --delay: -3s;"></span>
+        <span class="petal-item" style="left: 82%; --sz: 9px; --drift: -22px; --dur: 14s; --delay: -8s;"></span>
+      </div>
+
+      <!-- Wax Seal Center (NO white play button inside) -->
+      <button
+        id="open-envelope-btn"
+        type="button"
+        class="wax-seal-btn"
+        aria-label="اضغط لفتح الدعوة"
+      >
+        <svg viewBox="0 0 120 120" class="w-full h-full opacity-75 emboss-soft" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#6F5849" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#FFFBF3" stroke-width="1.6" opacity="0.8"/>
+          <text x="60" y="67" text-anchor="middle" fill="#6F5849" font-family="Cormorant Garamond, serif" font-style="italic" font-size="24">A &amp; S</text>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom-Right Olive Circular Audio Toggle Button -->
+  <button
+    id="pause-ambient-btn"
+    type="button"
+    class="pause-circle-btn fixed bottom-5 right-5 z-[60] w-12 h-12 rounded-full flex items-center justify-center cursor-pointer"
+    aria-label="إيقاف أو تشغيل الصوت والحركة"
+    title="إيقاف/تشغيل الصوت"
+  >
+    <svg id="pause-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+    <svg id="play-icon" class="w-5 h-5 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5.14v14l11-7-11-7z"/>
+    </svg>
+  </button>
+
+  <!-- Fixed Corner Floral Frame -->
+  <div class="page-floral-frame" aria-hidden="true">
+    <svg viewBox="0 0 230 205" class="corner-floral fixed top-0 left-0 w-36 sm:w-52 md:w-64 h-auto opacity-95">
+      <use href="#floral-corner" />
+    </svg>
+    <svg viewBox="0 0 230 205" class="corner-floral fixed top-0 right-0 w-36 sm:w-52 md:w-64 h-auto opacity-95" style="transform: scaleX(-1);">
+      <use href="#floral-corner" />
+    </svg>
+    <svg viewBox="0 0 230 205" class="corner-floral fixed bottom-0 left-0 w-36 sm:w-52 md:w-64 h-auto opacity-95" style="transform: scaleY(-1);">
+      <use href="#floral-corner" />
+    </svg>
+    <svg viewBox="0 0 230 205" class="corner-floral fixed bottom-0 right-0 w-36 sm:w-52 md:w-64 h-auto opacity-95" style="transform: scale(-1, -1);">
+      <use href="#floral-corner" />
+    </svg>
+  </div>
+
+  <!-- Replay Envelope Button -->
+  <button
+    id="replay-envelope-btn"
+    type="button"
+    title="إعادة عرض الظرف"
+    class="btn-outline rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium shadow-soft inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm"
+  >
+    <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+    </svg>
+    <span data-i18n="replayBtn">عرض الظرف</span>
+  </button>
+
+  <!-- Reusable SVG Floral Corner -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <defs>
+      <radialGradient id="roseBlush" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#F7EAE4" />
+        <stop offset="55%" stop-color="#E8D2C8" />
+        <stop offset="100%" stop-color="#6F5849" stop-opacity="0.72" />
+      </radialGradient>
+      <linearGradient id="leafTaupe" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#D5C6B8" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#6F5849" stop-opacity="0.82" />
+      </linearGradient>
+      <g id="floral-corner">
+        <path d="M210,12 Q175,28 145,52" fill="none" stroke="#6F5849" stroke-width="1.2" opacity="0.65" />
+        <path d="M10,185 Q24,148 48,118" fill="none" stroke="#6F5849" stroke-width="1.2" opacity="0.65" />
+        <path d="M14,196 Q6,162 20,130 Q30,158 14,196Z" fill="url(#leafTaupe)" opacity="0.78" />
+        <path d="M166,10 Q138,4 114,18 Q138,26 166,10Z" fill="url(#leafTaupe)" opacity="0.72" />
+        <g transform="translate(34, 34)">
+          <circle cx="0" cy="0" r="30" fill="url(#roseBlush)" />
+          <path d="M-16,-6 Q0,-22 14,-10 Q14,12 -6,16 Z" fill="#FBF2EE" opacity="0.8" />
+        </g>
+        <g transform="translate(82, 22)">
+          <circle cx="0" cy="0" r="20" fill="url(#roseBlush)" opacity="0.85" />
+        </g>
+        <g transform="translate(24, 82)">
+          <circle cx="0" cy="0" r="19" fill="url(#roseBlush)" opacity="0.85" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Main Invitation Content -->
+  <main class="relative z-10 flex-1 px-4 sm:px-6 lg:px-8 pt-20 pb-14 sm:py-16 flex flex-col items-center gap-12 sm:gap-16">
+
+    <!-- 1. Hero Invitation Card -->
+    <section id="invitation" class="w-full max-w-[600px] mx-auto relative">
+      <div class="watercolor-card relative rounded-[24px] shadow-paper border border-taupeLight/50 overflow-hidden px-6 sm:px-12 py-16 sm:py-24 text-center">
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 rounded-[18px] border border-taupe/25"></div>
+
+        <svg viewBox="0 0 230 205" class="corner-floral absolute top-0 left-0 w-36 sm:w-48 h-auto"><use href="#floral-corner" /></svg>
+        <svg viewBox="0 0 230 205" class="corner-floral absolute top-0 right-0 w-36 sm:w-48 h-auto" style="transform: scaleX(-1);"><use href="#floral-corner" /></svg>
+        <svg viewBox="0 0 230 205" class="corner-floral absolute bottom-0 left-0 w-36 sm:w-48 h-auto" style="transform: scaleY(-1);"><use href="#floral-corner" /></svg>
+        <svg viewBox="0 0 230 205" class="corner-floral absolute bottom-0 right-0 w-36 sm:w-48 h-auto" style="transform: scale(-1, -1);"><use href="#floral-corner" /></svg>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <!-- Permanent Arabic Basmalah -->
+          <div class="animate-fade-up mb-6 sm:mb-7 mt-4 sm:mt-6">
+            <h2 id="bismillah-text" dir="rtl" class="font-ruqaa text-3xl sm:text-4xl md:text-[2.6rem] text-espresso leading-relaxed tracking-wide">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </h2>
+          </div>
+
+          <p data-i18n="introLine" class="animate-fade-up delay-1 font-amiri text-lg sm:text-[1.3rem] text-espresso/90 max-w-md leading-relaxed mb-8 sm:mb-10 px-2">
+            لأن الفرحة لا تكمل إلا بمن نحب، يسعدنا حضوركم حفل خطبة
+          </p>
+
+          <div class="animate-fade-up delay-2 w-full flex items-center justify-center gap-4 sm:gap-8 my-2 sm:my-4">
+            <span data-i18n="groomName" class="font-amiri font-bold text-5xl sm:text-6xl md:text-[4.2rem] text-taupe leading-none">
+              أحمد
+            </span>
+            <span class="font-serifEn italic text-5xl sm:text-6xl md:text-7xl text-espresso/85 leading-none select-none transform -translate-y-1">
+              &amp;
+            </span>
+            <span data-i18n="brideName" class="font-amiri font-bold text-5xl sm:text-6xl md:text-[4.2rem] text-taupe leading-none">
+              سما
+            </span>
+          </div>
+
+          <!-- Permanent Arabic Phrase -->
+          <p dir="rtl" class="animate-fade-up delay-2 font-ruqaa text-2xl sm:text-[1.75rem] text-espresso/90 mt-8 sm:mt-10 mb-8">
+            وذلك بمشيئة الله
+          </p>
+
+          <!-- Clickable Date/Time Block -->
+          <div
+            id="date-time-trigger"
+            role="button"
+            tabindex="0"
+            aria-label="اضغط لإضافة الموعد إلى التقويم"
+            class="animate-fade-up delay-3 group w-full max-w-sm rounded-2xl border border-taupe/20 hover:border-taupe/60 hover:bg-creamDark/50 transition-all duration-300 cursor-pointer py-3 px-2 my-1 focus:outline-none focus:ring-2 focus:ring-taupe/30"
+          >
+            <div class="w-full grid grid-cols-3 items-center">
+              <div class="flex flex-col items-center justify-center px-2">
+                <span data-i18n="eventTime" class="font-amiri text-xl sm:text-2xl text-espresso group-hover:text-taupe transition-colors font-medium whitespace-nowrap">
+                  ٨:٠٠ مساءً
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center border-x border-taupe/45 px-3 py-1">
+                <span data-i18n="eventMonth" class="font-amiri text-lg sm:text-xl text-espresso leading-tight">يناير</span>
+                <span data-i18n="eventDayNum" class="font-amiri font-bold text-4xl sm:text-5xl text-taupe leading-none my-1">٢٩</span>
+                <span data-i18n="eventYear" class="font-amiri text-lg sm:text-xl text-espresso leading-tight tracking-wider">٢٠٢٧</span>
+              </div>
+
+              <div class="flex flex-col items-center justify-center px-2">
+                <span data-i18n="eventDayName" class="font-amiri text-xl sm:text-2xl text-espresso group-hover:text-taupe transition-colors font-medium">
+                  الجمعة
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-taupe group-hover:text-espresso transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="dateTapHint">اضغط لإضافة الموعد للتقويم</span>
+            </div>
+          </div>
+
+          <div class="animate-fade-up delay-3 mt-10 sm:mt-12 mb-8">
+            <h3 class="font-serifEn font-semibold text-xl sm:text-2xl tracking-[0.12em] text-espresso uppercase mb-2" dir="ltr">
+              LA MER ROYAL WEDDING
+            </h3>
+            <p data-i18n="venueAddress" class="font-cairo text-xs sm:text-sm text-taupe leading-relaxed max-w-xs mx-auto" dir="ltr">
+              Alex Gate, Tanta - Alexandria, Al Oumaraa, Kafr El Dawwar, Alexandria
+            </p>
+          </div>
+
+          <div class="animate-fade-up delay-4 flex flex-wrap items-center justify-center gap-3 w-full mt-2 mb-4">
+            <a href="#rsvp" class="btn-primary rounded-full px-6 py-2.5 text-sm sm:text-base font-medium shadow-soft inline-flex items-center gap-2">
+              <span data-i18n="heroRsvpBtn">تأكيد الحضور</span>
+            </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=LA+MER+ROYAL+WEDDING+Alex+Gate+Tanta+Alexandria+Al+Oumaraa+Kafr+El+Dawwar"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline rounded-full px-6 py-2.5 text-sm sm:text-base font-medium inline-flex items-center gap-2"
+            >
+              <span data-i18n="heroMapBtn">موقع القاعة</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Countdown -->
+    <section id="countdown" class="reveal w-full max-w-2xl mx-auto text-center">
+      <div class="mb-6">
+        <span data-i18n="countdownTag" class="inline-block text-xs uppercase tracking-widest text-taupe mb-1">باقي على الفرحة</span>
+        <h2 data-i18n="countdownTitle" class="font-ruqaa text-3xl sm:text-4xl text-espresso">العد التنازلي للفرحة</h2>
+        <div class="w-16 h-[1px] bg-taupe/40 mx-auto mt-3"></div>
+      </div>
+
+      <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="watercolor-card border border-taupe/30 rounded-2xl py-5 px-3 shadow-soft">
+          <div id="cd-days" class="font-amiri font-bold text-4xl sm:text-5xl text-taupe leading-none">٠٠</div>
+          <div data-i18n="labelDays" class="font-cairo text-sm text-espresso/80 mt-2">أيام</div>
+        </div>
+        <div class="watercolor-card border border-taupe/30 rounded-2xl py-5 px-3 shadow-soft">
+          <div id="cd-hours" class="font-amiri font-bold text-4xl sm:text-5xl text-taupe leading-none">٠٠</div>
+          <div data-i18n="labelHours" class="font-cairo text-sm text-espresso/80 mt-2">ساعات</div>
+        </div>
+        <div class="watercolor-card border border-taupe/30 rounded-2xl py-5 px-3 shadow-soft">
+          <div id="cd-minutes" class="font-amiri font-bold text-4xl sm:text-5xl text-taupe leading-none">٠٠</div>
+          <div data-i18n="labelMinutes" class="font-cairo text-sm text-espresso/80 mt-2">دقائق</div>
+        </div>
+        <div class="watercolor-card border border-taupe/30 rounded-2xl py-5 px-3 shadow-soft">
+          <div id="cd-seconds" class="font-amiri font-bold text-4xl sm:text-5xl text-taupe leading-none">٠٠</div>
+          <div data-i18n="labelSeconds" class="font-cairo text-sm text-espresso/80 mt-2">ثوانٍ</div>
+        </div>
+      </div>
+
+      <p id="cd-finished" data-i18n="countdownFinished" class="hidden mt-4 font-amiri text-xl text-taupe">
+        حان موعد الفرحة! نسعد بحضوركم ومشاركتنا هذا اليوم السعيد ✨
+      </p>
+
+      <div class="mt-7">
+        <button
+          id="add-calendar-btn"
+          type="button"
+          class="btn-outline rounded-full px-6 py-2.5 text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+        >
+          <span data-i18n="addCalendarBtn">أضف إلى التقويم</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Venue Card -->
+    <section id="venue" class="reveal w-full max-w-2xl mx-auto">
+      <div class="watercolor-card border border-taupe/30 rounded-[24px] p-6 sm:p-10 shadow-soft text-center">
+        <h2 data-i18n="venueTitle" class="font-ruqaa text-3xl sm:text-4xl text-espresso mb-3">تفاصيل المكان</h2>
+        <div class="w-16 h-[1px] bg-taupe/40 mx-auto mb-5"></div>
+
+        <h3 class="font-serifEn font-semibold text-2xl sm:text-3xl tracking-[0.1em] text-espresso uppercase mb-2" dir="ltr">
+          LA MER ROYAL WEDDING
+        </h3>
+        <p data-i18n="venueAddress" class="font-cairo text-sm sm:text-base text-taupe max-w-md mx-auto leading-relaxed mb-4" dir="ltr">
+          Alex Gate, Tanta - Alexandria, Al Oumaraa, Kafr El Dawwar, Alexandria
+        </p>
+
+        <div class="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-espresso/85 bg-creamDark/60 rounded-full px-5 py-2 mb-6 border border-taupe/25">
+          <span data-i18n="venueDateChip">📅 الجمعة ٢٩ يناير ٢٠٢٧</span>
+          <span class="hidden sm:inline text-taupe">•</span>
+          <span data-i18n="venueTimeChip">🕗 الساعة ٨:٠٠ مساءً</span>
+        </div>
+
+        <div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=LA+MER+ROYAL+WEDDING+Alex+Gate+Tanta+Alexandria+Al+Oumaraa+Kafr+El+Dawwar"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary rounded-full px-8 py-3 text-sm sm:text-base font-medium inline-flex items-center gap-2 shadow-soft"
+          >
+            <span data-i18n="openMapsBtn">افتح في خرائط جوجل</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RSVP & Public Wishes Wall -->
+    <section id="rsvp" class="reveal w-full max-w-2xl mx-auto">
+      <div class="watercolor-card border border-taupe/30 rounded-[24px] p-6 sm:p-10 shadow-soft">
+        <div class="text-center mb-7">
+          <h2 data-i18n="rsvpTitle" class="font-ruqaa text-3xl sm:text-4xl text-espresso">تأكيد الحضور ورسائل التهنئة</h2>
+          <p data-i18n="rsvpSubtitle" class="font-cairo text-sm text-espresso/75 mt-2">
+            يسعدنا تأكيد حضوركم وترك رسالة دافئة لأحمد و سما
+          </p>
+          <div class="w-16 h-[1px] bg-taupe/40 mx-auto mt-3"></div>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-name" data-i18n="labelName" class="block text-sm font-medium text-espresso mb-1.5">الاسم الكريم *</label>
+              <input
+                type="text"
+                id="guest-name"
+                required
+                data-i18n-placeholder="placeholderName"
+                placeholder="اكتب اسمك هنا"
+                class="w-full rounded-xl border border-taupe/35 bg-white/85 px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-taupe"
+              />
+            </div>
+
+            <div>
+              <label for="guest-count" data-i18n="labelGuests" class="block text-sm font-medium text-espresso mb-1.5">عدد الحضور</label>
+              <select
+                id="guest-count"
+                class="w-full rounded-xl border border-taupe/35 bg-white/85 px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-taupe"
+              >
+                <option value="1" data-i18n="opt1">١ شخص</option>
+                <option value="2" selected data-i18n="opt2">٢ شخصين</option>
+                <option value="3" data-i18n="opt3">٣ أشخاص</option>
+                <option value="4" data-i18n="opt4">٤ أشخاص</option>
+                <option value="5" data-i18n="opt5">٥ أشخاص</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span data-i18n="labelAttendance" class="block text-sm font-medium text-espresso mb-2">حالة الحضور *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-taupe/35 bg-white/75 cursor-pointer">
+                <input type="radio" name="attendance" value="attending" checked class="accent-[#6F5849] w-4 h-4" />
+                <span data-i18n="optAttending" class="text-sm text-espresso">سأحضر بإذن الله</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-taupe/35 bg-white/75 cursor-pointer">
+                <input type="radio" name="attendance" value="declining" class="accent-[#6F5849] w-4 h-4" />
+                <span data-i18n="optDeclining" class="text-sm text-espresso">أعتذر عن الحضور</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-message" data-i18n="labelMessage" class="block text-sm font-medium text-espresso mb-1.5">رسالة تهنئة لأحمد &amp; سما</label>
+            <textarea
+              id="guest-message"
+              rows="3"
+              data-i18n-placeholder="placeholderMessage"
+              placeholder="اكتب أمنياتك الطيبة للعروسين..."
+              class="w-full rounded-xl border border-taupe/35 bg-white/85 px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-taupe resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 text-center">
+            <button type="submit" data-i18n="submitRsvpBtn" class="btn-primary rounded-full px-10 py-3 text-sm sm:text-base font-medium shadow-soft cursor-pointer">
+              إرسال التأكيد والتهنئة
+            </button>
+          </div>
+        </form>
+
+        <div id="rsvp-success" class="hidden mt-6 p-4 rounded-xl bg-blush/70 border border-taupe/30 text-center">
+          <p data-i18n="rsvpSuccessTitle" class="font-amiri text-xl text-taupe font-semibold">شكراً لك من القلب! 🤍</p>
+          <p id="rsvp-success-text" class="text-sm text-espresso/85 mt-1"></p>
+        </div>
+
+        <div class="mt-10 pt-8 border-t border-taupe/25">
+          <h3 data-i18n="wishesTitle" class="font-ruqaa text-2xl sm:text-3xl text-espresso text-center mb-5">رسائل المهنئين</h3>
+          <div id="wishes-wall" class="space-y-3">
+            <div class="bg-white/80 border border-taupe/25 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span data-i18n="wish1Name" class="font-semibold text-sm text-taupe">د. محمد وعائلته</span>
+                <span data-i18n="wishStatusAttending" class="text-xs text-espresso/55">حاضر بإذن الله</span>
+              </div>
+              <p data-i18n="wish1Msg" class="font-amiri text-base sm:text-lg text-espresso/90 leading-relaxed">
+                ألف مبارك لأحمد وسما، ربنا يتمم لكما على خير ويجعل أيامكما كلها فرحة ومودة وسكينة.
+              </p>
+            </div>
+
+            <div class="bg-white/80 border border-taupe/25 rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-1.5">
+                <span data-i18n="wish2Name" class="font-semibold text-sm text-taupe">أحمد وندى</span>
+                <span data-i18n="wishStatusAttending" class="text-xs text-espresso/55">حاضر بإذن الله</span>
+              </div>
+              <p data-i18n="wish2Msg" class="font-amiri text-base sm:text-lg text-espresso/90 leading-relaxed">
+                بارك الله لكما وبارك عليكما وجمع بينكما في خير، في انتظار مشاركتكم هذه الليلة الجميلة!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-8 px-4 text-center border-t border-taupe/25 bg-cream/65 mt-4">
+    <p class="font-amiri text-lg sm:text-xl text-espresso/90">
+      <span data-i18n="footerPhrase">دامت دياركم عامرة بالأفراح</span> &nbsp;•&nbsp; <span data-i18n="footerNames" class="text-taupe font-semibold">أحمد &amp; سما ٢٠٢٧</span>
+    </p>
+  </footer>
+
+  <!-- Calendar Selection Modal -->
+  <div
+    id="calendar-modal"
+    class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-[#3D2E28]/45 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="calendar-modal-title"
+  >
+    <div class="watercolor-card relative w-full max-w-sm rounded-[24px] border border-taupe/45 shadow-paper p-6 sm:p-7 text-center">
+      <button
+        id="close-calendar-modal"
+        type="button"
+        aria-label="إغلاق"
+        class="absolute top-4 left-4 w-8 h-8 rounded-full flex items-center justify-center text-espresso/60 hover:text-taupe hover:bg-blush/60 transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 id="calendar-modal-title" data-i18n="calModalTitle" class="font-ruqaa text-2xl sm:text-3xl text-espresso mb-1.5">
+        إضافة الموعد إلى التقويم
+      </h3>
+      <p data-i18n="calModalSubtitle" class="font-cairo text-xs sm:text-sm text-espresso/75 mb-5">
+        اختر تطبيق التقويم المفضل لديك لحفظ موعد الخطوبة
+      </p>
+
+      <div class="flex flex-col gap-3">
+        <a
+          id="google-calendar-link"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AE%D8%B7%D9%88%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&dates=20270129T180000Z/20270129T215900Z&details=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7+%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85+%D8%AD%D9%81%D9%84+%D8%AE%D8%B7%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&location=LA+MER+ROYAL+WEDDING%2C+Alex+Gate%2C+Tanta+-+Alexandria%2C+Al+Oumaraa%2C+Kafr+El+Dawwar%2C+Alexandria"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary w-full rounded-full py-3 px-5 text-sm font-medium inline-flex items-center justify-center gap-2 shadow-soft"
+        >
+          <span data-i18n="calGoogleBtn">فتح في تقويم جوجل</span>
+        </a>
+
+        <button
+          id="device-calendar-btn"
+          type="button"
+          class="btn-outline w-full rounded-full py-3 px-5 text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span data-i18n="calDeviceBtn">تقويم الموبايل (Apple / Android)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core App Script -->
+  <script>
+    const I18N = {
+      ar: {
+        pageTitle: 'دعوة خطوبة | أحمد & سما',
+        topLabel: 'أحمد & سما • دعوة خطوبة',
+        backBtn: 'رجوع',
+        replayBtn: 'عرض الظرف',
+        shareToast: 'تم نسخ رابط الدعوة ✨',
+        shareTitle: 'دعوة خطوبة | أحمد & سما',
+        shareText: 'يسعدنا حضوركم حفل خطبة أحمد & سما يوم الجمعة ٢٩ يناير ٢٠٢٧',
+        introLine: 'لأن الفرحة لا تكمل إلا بمن نحب، يسعدنا حضوركم حفل خطبة',
+        groomName: 'أحمد',
+        brideName: 'سما',
+        eventTime: '٨:٠٠ مساءً',
+        eventMonth: 'يناير',
+        eventDayNum: '٢٩',
+        eventYear: '٢٠٢٧',
+        eventDayName: 'الجمعة',
+        dateTapHint: 'اضغط لإضافة الموعد للتقويم',
+        venueAddress: 'Alex Gate, Tanta - Alexandria, Al Oumaraa, Kafr El Dawwar, Alexandria',
+        heroRsvpBtn: 'تأكيد الحضور',
+        heroMapBtn: 'موقع القاعة',
+        countdownTag: 'باقي على الفرحة',
+        countdownTitle: 'العد التنازلي للفرحة',
+        labelDays: 'أيام',
+        labelHours: 'ساعات',
+        labelMinutes: 'دقائق',
+        labelSeconds: 'ثوانٍ',
+        countdownFinished: 'حان موعد الفرحة! نسعد بحضوركم ومشاركتنا هذا اليوم السعيد ✨',
+        addCalendarBtn: 'أضف إلى التقويم',
+        venueTitle: 'تفاصيل المكان',
+        venueDateChip: '📅 الجمعة ٢٩ يناير ٢٠٢٧',
+        venueTimeChip: '🕗 الساعة ٨:٠٠ مساءً',
+        openMapsBtn: 'افتح في خرائط جوجل',
+        rsvpTitle: 'تأكيد الحضور ورسائل التهنئة',
+        rsvpSubtitle: 'يسعدنا تأكيد حضوركم وترك رسالة دافئة لأحمد و سما',
+        labelName: 'الاسم الكريم *',
+        placeholderName: 'اكتب اسمك هنا',
+        labelGuests: 'عدد الحضور',
+        opt1: '١ شخص',
+        opt2: '٢ شخصين',
+        opt3: '٣ أشخاص',
+        opt4: '٤ أشخاص',
+        opt5: '٥ أشخاص',
+        labelAttendance: 'حالة الحضور *',
+        optAttending: 'سأحضر بإذن الله',
+        optDeclining: 'أعتذر عن الحضور',
+        labelMessage: 'رسالة تهنئة لأحمد & سما',
+        placeholderMessage: 'اكتب أمنياتك الطيبة للعروسين...',
+        submitRsvpBtn: 'إرسال التأكيد والتهنئة',
+        rsvpSuccessTitle: 'شكراً لك من القلب! 🤍',
+        wishesTitle: 'رسائل المهنئين',
+        wish1Name: 'د. محمد وعائلته',
+        wish1Msg: 'ألف مبارك لأحمد وسما، ربنا يتمم لكما على خير ويجعل أيامكما كلها فرحة ومودة وسكينة.',
+        wish2Name: 'أحمد وندى',
+        wish2Msg: 'بارك الله لكما وبارك عليكما وجمع بينكما في خير، في انتظار مشاركتكم هذه الليلة الجميلة!',
+        wishStatusAttending: 'حاضر بإذن الله',
+        wishStatusDeclining: 'معتذر عن الحضور',
+        wishTimeNow: 'الآن',
+        footerPhrase: 'دامت دياركم عامرة بالأفراح',
+        footerNames: 'أحمد & سما ٢٠٢٧',
+        calModalTitle: 'إضافة الموعد إلى التقويم',
+        calModalSubtitle: 'اختر تطبيق التقويم المفضل لديك لحفظ موعد الخطوبة',
+        calGoogleBtn: 'فتح في تقويم جوجل',
+        calDeviceBtn: 'تقويم الموبايل (Apple / Android)'
+      },
+      en: {
+        pageTitle: 'Engagement Invitation | Ahmed & Sama',
+        topLabel: 'Ahmed & Sama • Engagement',
+        backBtn: 'Back',
+        replayBtn: 'View Envelope',
+        shareToast: 'Invitation link copied ✨',
+        shareTitle: 'Engagement Invitation | Ahmed & Sama',
+        shareText: 'We are delighted to invite you to the engagement of Ahmed & Sama on Friday, January 29, 2027.',
+        introLine: 'Because joy is only complete with those we love, we are delighted to invite you to the engagement of',
+        groomName: 'Ahmed',
+        brideName: 'Sama',
+        eventTime: '8:00 PM',
+        eventMonth: 'January',
+        eventDayNum: '29',
+        eventYear: '2027',
+        eventDayName: 'Friday',
+        dateTapHint: 'Tap to add to calendar',
+        venueAddress: 'Alex Gate, Tanta - Alexandria, Al Oumaraa, Kafr El Dawwar, Alexandria',
+        heroRsvpBtn: 'RSVP Now',
+        heroMapBtn: 'Venue Map',
+        countdownTag: 'Save the Date',
+        countdownTitle: 'Countdown to the Big Day',
+        labelDays: 'Days',
+        labelHours: 'Hours',
+        labelMinutes: 'Minutes',
+        labelSeconds: 'Seconds',
+        countdownFinished: 'The celebration has begun! We are delighted to share this special day with you ✨',
+        addCalendarBtn: 'Add to Calendar',
+        venueTitle: 'Venue Details',
+        venueDateChip: '📅 Friday, January 29, 2027',
+        venueTimeChip: '🕗 8:00 PM',
+        openMapsBtn: 'Open in Google Maps',
+        rsvpTitle: 'RSVP & Wishes',
+        rsvpSubtitle: 'We would be honored by your confirmation and warm wishes for Ahmed & Sama',
+        labelName: 'Full Name *',
+        placeholderName: 'Enter your name',
+        labelGuests: 'Number of Guests',
+        opt1: '1 Guest',
+        opt2: '2 Guests',
+        opt3: '3 Guests',
+        opt4: '4 Guests',
+        opt5: '5 Guests',
+        labelAttendance: 'Attendance *',
+        optAttending: 'Joyfully Attending',
+        optDeclining: 'Regretfully Declining',
+        labelMessage: 'Wish Message for Ahmed & Sama',
+        placeholderMessage: 'Write your warm wishes for the couple...',
+        submitRsvpBtn: 'Send RSVP & Wish',
+        rsvpSuccessTitle: 'Thank you from the heart! 🤍',
+        wishesTitle: 'Warm Wishes',
+        wish1Name: 'Dr. Mohamed & Family',
+        wish1Msg: 'Warmest congratulations to Ahmed & Sama! May Allah bless your union with love, joy, and serenity.',
+        wish2Name: 'Ahmed & Nada',
+        wish2Msg: 'May your journey together be filled with happiness. Cannot wait to celebrate this beautiful night with you!',
+        wishStatusAttending: 'Joyfully Attending',
+        wishStatusDeclining: 'Regretfully Declining',
+        wishTimeNow: 'Just now',
+        footerPhrase: 'May your homes always be filled with joy',
+        footerNames: 'Ahmed & Sama 2027',
+        calModalTitle: 'Add to Calendar',
+        calModalSubtitle: 'Choose your preferred calendar app to save the date',
+        calGoogleBtn: 'Open in Google Calendar',
+        calDeviceBtn: 'Phone Calendar (Apple / Android)'
+      }
+    };
+
+    let currentLang = 'ar';
+    let updateCountdownFn = null;
+    window.__sharedWishes = Array.isArray(window.__sharedWishes) ? window.__sharedWishes : [];
+
+    function formatNum(value) {
+      const padded = String(value).padStart(2, '0');
+      if (currentLang === 'en') return padded;
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return padded.replace(/\d/g, (d) => map[d]);
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      const isEn = lang === 'en';
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.title = dict.pageTitle;
+
+      const langArPill = document.getElementById('lang-ar-pill');
+      const langEnPill = document.getElementById('lang-en-pill');
+      const envTopLabelWrap = document.getElementById('env-top-label-wrap');
+
+      if (isEn) {
+        langEnPill.classList.add('bg-[#DFBE7D]', 'text-[#3D2E28]');
+        langEnPill.classList.remove('text-[#FBF7F0]/80');
+        langArPill.classList.remove('bg-[#DFBE7D]', 'text-[#3D2E28]');
+        langArPill.classList.add('text-[#FBF7F0]/80');
+        envTopLabelWrap.setAttribute('dir', 'ltr');
+      } else {
+        langArPill.classList.add('bg-[#DFBE7D]', 'text-[#3D2E28]');
+        langArPill.classList.remove('text-[#FBF7F0]/80');
+        langEnPill.classList.remove('bg-[#DFBE7D]', 'text-[#3D2E28]');
+        langEnPill.classList.add('text-[#FBF7F0]/80');
+        envTopLabelWrap.setAttribute('dir', 'rtl');
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+      });
+
+      if (typeof updateCountdownFn === 'function') updateCountdownFn();
+      if (typeof window.__renderSharedWishes === 'function') {
+        window.__renderSharedWishes(window.__sharedWishes);
+      }
+    }
+
+    function initEnvelope() {
+      const overlay = document.getElementById('envelope-overlay');
+      const scene = document.getElementById('envelope-scene');
+      const openBtn = document.getElementById('open-envelope-btn');
+      const replayBtn = document.getElementById('replay-envelope-btn');
+      const topBackBtn = document.getElementById('top-back-btn');
+      const pauseBtn = document.getElementById('pause-ambient-btn');
+      const pauseIcon = document.getElementById('pause-icon');
+      const playIcon = document.getElementById('play-icon');
+      const langToggleBtn = document.getElementById('lang-toggle-btn');
+      const shareBtn = document.getElementById('share-btn');
+      const shareToast = document.getElementById('share-toast');
+      const bgMusic = document.getElementById('bg-music');
+
+      let isOpened = false;
+
+      function syncAudioIcon() {
+        if (!bgMusic || !pauseIcon || !playIcon) return;
+        const paused = bgMusic.paused;
+        pauseIcon.classList.toggle('hidden', paused);
+        playIcon.classList.toggle('hidden', !paused);
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('play', syncAudioIcon);
+        bgMusic.addEventListener('pause', syncAudioIcon);
+        bgMusic.addEventListener('error', () => {
+          // Graceful handling if song.mp3 is absent
+        });
+      }
+
+      function openEnvelope() {
+        if (isOpened || !overlay || !scene) return;
+        isOpened = true;
+        if (bgMusic) {
+          bgMusic.play().catch(() => {});
+        }
+        scene.classList.add('is-open');
+        setTimeout(() => {
+          overlay.classList.add('fade-out');
+          if (topBackBtn) {
+            topBackBtn.classList.remove('hidden');
+            topBackBtn.classList.add('inline-flex');
+          }
+        }, 650);
+      }
+
+      function closeEnvelope() {
+        if (!overlay || !scene) return;
+        isOpened = false;
+        overlay.classList.remove('fade-out');
+        scene.classList.remove('is-open');
+        if (topBackBtn) {
+          topBackBtn.classList.add('hidden');
+          topBackBtn.classList.remove('inline-flex');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openEnvelope();
+        });
+      }
+
+      if (overlay) {
+        overlay.addEventListener('click', (e) => {
+          if (e.target.closest('#global-top-bar') || e.target.closest('#pause-ambient-btn')) return;
+          openEnvelope();
+        });
+      }
+
+      if (replayBtn) replayBtn.addEventListener('click', closeEnvelope);
+      if (topBackBtn) {
+        topBackBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          closeEnvelope();
+        });
+      }
+
+      if (pauseBtn && overlay) {
+        pauseBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (bgMusic && bgMusic.paused) {
+            overlay.classList.remove('ambient-paused');
+            bgMusic.play().catch(() => {});
+          } else if (bgMusic) {
+            bgMusic.pause();
+            overlay.classList.add('ambient-paused');
+          }
+          syncAudioIcon();
+        });
+      }
+
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        });
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const dict = I18N[currentLang];
+          const url = window.location.href;
+          if (navigator.share) {
+            navigator.share({ title: dict.shareTitle, text: dict.shareText, url }).catch(() => {});
+          } else {
+            const temp = document.createElement('input');
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(temp);
+            if (shareToast) {
+              shareToast.classList.remove('opacity-0', 'translate-y-2');
+              shareToast.classList.add('opacity-100', 'translate-y-0');
+              setTimeout(() => {
+                shareToast.classList.add('opacity-0', 'translate-y-2');
+                shareToast.classList.remove('opacity-100', 'translate-y-0');
+              }, 2200);
+            }
+          }
+        });
+      }
+    }
+
+    function initCountdown() {
+      const target = new Date('2027-01-29T18:00:00Z').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-minutes');
+      const secsEl = document.getElementById('cd-seconds');
+      const finishedEl = document.getElementById('cd-finished');
+
+      updateCountdownFn = function () {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          if (daysEl) daysEl.textContent = formatNum(0);
+          if (hoursEl) hoursEl.textContent = formatNum(0);
+          if (minsEl) minsEl.textContent = formatNum(0);
+          if (secsEl) secsEl.textContent = formatNum(0);
+          if (finishedEl) finishedEl.classList.remove('hidden');
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        if (daysEl) daysEl.textContent = formatNum(d);
+        if (hoursEl) hoursEl.textContent = formatNum(h);
+        if (minsEl) minsEl.textContent = formatNum(m);
+        if (secsEl) secsEl.textContent = formatNum(s);
+      };
+
+      updateCountdownFn();
+      setInterval(updateCountdownFn, 1000);
+    }
+
+    function initCalendarModal() {
+      const btn = document.getElementById('add-calendar-btn');
+      const trigger = document.getElementById('date-time-trigger');
+      const modal = document.getElementById('calendar-modal');
+      const closeBtn = document.getElementById('close-calendar-modal');
+      const deviceBtn = document.getElementById('device-calendar-btn');
+
+      function downloadIcs() {
+        const summary = currentLang === 'en' ? 'Ahmed & Sama Engagement' : 'خطوبة أحمد & سما';
+        const description = currentLang === 'en'
+          ? 'We are delighted to invite you to the engagement of Ahmed & Sama on Friday, January 29, 2027 at 8:00 PM.'
+          : 'يسعدنا حضوركم حفل خطبة أحمد & سما يوم الجمعة ٢٩ يناير ٢٠٢٧ الساعة ٨:٠٠ مساءً';
+        const content = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Ahmed and Sama Engagement//AR',
+          'BEGIN:VEVENT',
+          'DTSTART:20270129T180000Z',
+          'DTEND:20270129T215900Z',
+          `SUMMARY:${summary}`,
+          `DESCRIPTION:${description}`,
+          'LOCATION:LA MER ROYAL WEDDING, Alex Gate, Tanta - Alexandria, Al Oumaraa, Kafr El Dawwar, Alexandria',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ahmed-and-sama-engagement.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      if (btn) btn.addEventListener('click', openModal);
+      if (trigger) {
+        trigger.addEventListener('click', openModal);
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal();
+          }
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      if (deviceBtn) deviceBtn.addEventListener('click', () => { downloadIcs(); closeModal(); });
+    }
+
+    function initRSVP() {
+      const form = document.getElementById('rsvp-form');
+      const successBox = document.getElementById('rsvp-success');
+      const successText = document.getElementById('rsvp-success-text');
+      const wishesWall = document.getElementById('wishes-wall');
+
+      function createWishCard(wish) {
+        const dict = I18N[currentLang];
+        const isAttending = wish.attendance !== 'no';
+        const card = document.createElement('div');
+        card.className = 'bg-white/85 border border-taupe/25 rounded-2xl p-4 sm:p-5';
+        card.setAttribute('data-dynamic-wish', 'true');
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2 mb-1.5';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'font-semibold text-sm text-taupe';
+        nameEl.textContent = wish.name || '';
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center gap-2 shrink-0';
+
+        const timeLabel = wish.isPending ? dict.wishTimeNow : (wish.timeLabel || '');
+        if (timeLabel) {
+          const timeEl = document.createElement('span');
+          timeEl.className = 'text-[11px] text-espresso/45';
+          timeEl.textContent = timeLabel;
+          meta.appendChild(timeEl);
+        }
+
+        const statusEl = document.createElement('span');
+        statusEl.className = 'text-xs text-espresso/55';
+        statusEl.textContent = isAttending ? dict.wishStatusAttending : dict.wishStatusDeclining;
+        meta.appendChild(statusEl);
+
+        const msgEl = document.createElement('p');
+        msgEl.className = 'font-amiri text-base sm:text-lg text-espresso/90 leading-relaxed';
+        msgEl.textContent = wish.message || '';
+
+        header.appendChild(nameEl);
+        header.appendChild(meta);
+        card.appendChild(header);
+        card.appendChild(msgEl);
+        return card;
+      }
+
+      window.__renderSharedWishes = function (list) {
+        if (!wishesWall) return;
+        wishesWall.querySelectorAll('[data-dynamic-wish="true"]').forEach((el) => el.remove());
+        const sorted = [...(list || [])].sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        for (let i = sorted.length - 1; i >= 0; i--) {
+          const item = sorted[i];
+          if (!item || !item.message) continue;
+          wishesWall.prepend(createWishCard(item));
+        }
+      };
+
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guest-name').value.trim();
+        const count = Number(document.getElementById('guest-count').value) || 1;
+        const message = document.getElementById('guest-message').value.trim();
+        const attendance = form.querySelector('input[name="attendance"]:checked').value === 'attending' ? 'yes' : 'no';
+        if (!name) return;
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          if (typeof window.__saveGuestWish === 'function') {
+            await window.__saveGuestWish({ name, count, attendance, message });
+          } else if (message) {
+            window.__sharedWishes.unshift({ name, attendance, message, createdAtMs: Date.now() });
+            window.__renderSharedWishes(window.__sharedWishes);
+          }
+
+          if (successText && successBox) {
+            successText.textContent = currentLang === 'en'
+              ? `Thank you, ${name}! Your RSVP (${count}) has been recorded.`
+              : `شكراً لك يا ${name}! تم تسجيل حضورك (${formatNum(count)}) بنجاح.`;
+            successBox.classList.remove('hidden');
+          }
+          form.reset();
+        } catch (err) {
+          console.error('RSVP submit error:', err);
+          if (message) {
+            window.__sharedWishes.unshift({ name, attendance, message, createdAtMs: Date.now() });
+            window.__renderSharedWishes(window.__sharedWishes);
+          }
+          if (successText && successBox) {
+            successText.textContent = currentLang === 'en'
+              ? `Thank you, ${name}! Your wish is displayed locally.`
+              : `شكراً لك يا ${name}! تم عرض تهنئتك.`;
+            successBox.classList.remove('hidden');
+          }
+          form.reset();
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initEnvelope();
+      initCountdown();
+      initCalendarModal();
+      initRSVP();
+    });
+  </script>
+
+  <!-- Firebase Firestore Real-Time Shared Wishes -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    function formatTime(ts, isPending) {
+      if (isPending || !ts || typeof ts.toDate !== 'function') return '';
+      try {
+        const locale = document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG';
+        return ts.toDate().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return '';
+      }
+    }
+
+    async function initCloudWishes() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(__firebase_config);
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const authReady = new Promise((resolve, reject) => {
+          const unsub = onAuthStateChanged(auth, (user) => {
+            if (user) {
+              unsub();
+              resolve(user);
+            }
+          }, reject);
+        });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = await authReady;
+        if (!user) return;
+
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'wishes');
+
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              const isPending = Boolean(docSnap.metadata && docSnap.metadata.hasPendingWrites);
+              const ts = data.createdAt;
+              const createdAtMs = ts && typeof ts.toMillis === 'function'
+                ? ts.toMillis()
+                : (Number(data.createdAtMs) || (isPending ? Date.now() : 0));
+
+              list.push({
+                id: docSnap.id,
+                name: String(data.name || ''),
+                attendance: data.attendance === 'no' ? 'no' : 'yes',
+                message: String(data.message || ''),
+                createdAtMs,
+                isPending,
+                timeLabel: formatTime(ts, isPending)
+              });
+            });
+            window.__sharedWishes = list;
+            if (typeof window.__renderSharedWishes === 'function') {
+              window.__renderSharedWishes(list);
+            }
+          },
+          (err) => console.error('Wishes snapshot error:', err)
+        );
+
+        window.__saveGuestWish = async ({ name, count, attendance, message }) => {
+          await authReady;
+          if (!auth.currentUser) return;
+          await addDoc(colRef, {
+            name: String(name || '').trim(),
+            count: Number(count) || 1,
+            attendance: attendance === 'yes' ? 'yes' : 'no',
+            message: String(message || '').trim(),
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          });
+        };
+      } catch (err) {
+        console.error('Firebase wishes init error:', err);
+      }
+    }
+
+    initCloudWishes();
+  </script>
+</body>
+</html>
