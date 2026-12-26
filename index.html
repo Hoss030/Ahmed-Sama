@@ -964,7 +964,7 @@
       <div class="flex flex-col gap-3">
         <a
           id="google-calendar-link"
-          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AE%D8%B7%D9%88%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&dates=20270129T180000Z/20270129T215900Z&details=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7+%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85+%D8%AD%D9%81%D9%84+%D8%AE%D8%B7%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&location=LA+MER+ROYAL+WEDDING%2C+Alex+Gate%2C+Tanta+-+Alexandria%2C+Al+Oumaraa%2C+Kafr+El+Dawwar%2C+Alexandria"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AE%D8%B7%D9%88%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&dates=20270129T180000Z/20270129T215900Z&details=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7+%D8%AD%D8%B6%D9%88%D8%B1%D9%83%D9%85+%D8%AD%D9%81%D9%84+%D8%AE%D8%B7%D9%88%D8%A8%D8%A9+%D8%A3%D8%AD%D9%85%D8%AF+%26+%D8%B3%D9%85%D8%A7&location=LA+MER+ROYAL+WEDDING%2C+Alex+Gate%2C+Tanta+-+Alexandria%2C+Al+Oumaraa%2C+Kafr+El+Dawwar%2C+Alexandria"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-primary w-full rounded-full py-3 px-5 text-sm font-medium inline-flex items-center justify-center gap-2 shadow-soft"
@@ -1510,8 +1510,17 @@
   <!-- Firebase Firestore Real-Time Shared Wishes -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWS83hiXa3LXZlRX206brbxchiHgWwf8",
+      authDomain: "project-3770387763096619354.firebaseapp.com",
+      projectId: "project-3770387763096619354",
+      storageBucket: "project-3770387763096619354.firebasestorage.app",
+      messagingSenderId: "444642126618",
+      appId: "1:444642126618:web:289f71b54a42aefe389aa3",
+      measurementId: "G-KYCD7V1XV1"
+    };
 
     function formatTime(ts, isPending) {
       if (isPending || !ts || typeof ts.toDate !== 'function') return '';
@@ -1525,36 +1534,13 @@
 
     async function initCloudWishes() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-        const firebaseConfig = JSON.parse(__firebase_config);
-
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const db = getFirestore(app);
-
-        const authReady = new Promise((resolve, reject) => {
-          const unsub = onAuthStateChanged(auth, (user) => {
-            if (user) {
-              unsub();
-              resolve(user);
-            }
-          }, reject);
-        });
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const user = await authReady;
-        if (!user) return;
-
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'wishes');
+        const colRef = collection(db, 'wishes');
+        const q = query(colRef, orderBy('createdAtMs', 'desc'));
 
         onSnapshot(
-          colRef,
+          q,
           (snapshot) => {
             const list = [];
             snapshot.forEach((docSnap) => {
@@ -1584,8 +1570,6 @@
         );
 
         window.__saveGuestWish = async ({ name, count, attendance, message }) => {
-          await authReady;
-          if (!auth.currentUser) return;
           await addDoc(colRef, {
             name: String(name || '').trim(),
             count: Number(count) || 1,
@@ -1600,84 +1584,7 @@
       }
     }
 
-   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCWS83hiXa3LXZlRX206brbxchiHgWwf8",
-    authDomain: "project-3770387763096619354.firebaseapp.com",
-    projectId: "project-3770387763096619354",
-    storageBucket: "project-3770387763096619354.firebasestorage.app",
-    messagingSenderId: "444642126618",
-    appId: "1:444642126618:web:289f71b54a42aefe389aa3",
-    measurementId: "G-KYCD7V1XV1"
-  };
-
-  function formatTime(ts, isPending) {
-    if (isPending || !ts || typeof ts.toDate !== 'function') return '';
-    try {
-      const locale = document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG';
-      return ts.toDate().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
-    } catch {
-      return '';
-    }
-  }
-
-  async function initCloudWishes() {
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-
-      const colRef = collection(db, 'wishes');
-      const q = query(colRef, orderBy('createdAtMs', 'desc'));
-
-      onSnapshot(
-        q,
-        (snapshot) => {
-          const list = [];
-          snapshot.forEach((docSnap) => {
-            const data = docSnap.data() || {};
-            const isPending = Boolean(docSnap.metadata && docSnap.metadata.hasPendingWrites);
-            const ts = data.createdAt;
-            const createdAtMs = ts && typeof ts.toMillis === 'function'
-              ? ts.toMillis()
-              : (Number(data.createdAtMs) || (isPending ? Date.now() : 0));
-
-            list.push({
-              id: docSnap.id,
-              name: String(data.name || ''),
-              attendance: data.attendance === 'no' ? 'no' : 'yes',
-              message: String(data.message || ''),
-              createdAtMs,
-              isPending,
-              timeLabel: formatTime(ts, isPending)
-            });
-          });
-          window.__sharedWishes = list;
-          if (typeof window.__renderSharedWishes === 'function') {
-            window.__renderSharedWishes(list);
-          }
-        },
-        (err) => console.error('Wishes snapshot error:', err)
-      );
-
-      window.__saveGuestWish = async ({ name, count, attendance, message }) => {
-        await addDoc(colRef, {
-          name: String(name || '').trim(),
-          count: Number(count) || 1,
-          attendance: attendance === 'yes' ? 'yes' : 'no',
-          message: String(message || '').trim(),
-          createdAt: serverTimestamp(),
-          createdAtMs: Date.now()
-        });
-      };
-    } catch (err) {
-      console.error('Firebase wishes init error:', err);
-    }
-  }
-
-  initCloudWishes();
-</script>
+    initCloudWishes();
+  </script>
 </body>
 </html>
